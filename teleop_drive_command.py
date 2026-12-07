@@ -1,5 +1,4 @@
 import wpilib
-import wpilib.drive
 from commands2 import Command
 from drivetrain_subsystem import DriveTrain
 
@@ -9,7 +8,7 @@ class TeleopDrive(Command):
     def __init__(self, drivetrain: DriveTrain, controller: wpilib.Joystick):
         self.drivetrain = drivetrain
         self.controller = controller
-        self.addRequirements(self.drivetrain)
+        self.add_requirements(self.drivetrain)
         print ("TeleOpDrive Command Instantiated  (Runs one time at command creation) +++++++++++++++++")
 
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -19,8 +18,7 @@ class TeleopDrive(Command):
 
     def execute(self):
         speed_reduction = 0.5
-        self.drivetrain.drive_teleop( (-self.controller.getRawAxis(0) * speed_reduction), (-self.controller.getRawAxis(1) * speed_reduction))
-        # print (f"{self.controller.getRawAxis(0)}    {-self.controller.getRawAxis(1)}")
+        self.drivetrain.drive_teleop( (-self.controller.get_raw_axis(0) * speed_reduction), (-self.controller.get_raw_axis(1) * speed_reduction))
     def isFinished(self) -> bool:
         return False
     

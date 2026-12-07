@@ -2,11 +2,9 @@ import wpilib.simulation as sim
 from wpilib import RobotController, DriverStation
 
 from wpilib.simulation import DifferentialDrivetrainSim
-from wpimath.kinematics import DifferentialDriveKinematics, DifferentialDriveWheelSpeeds
-from wpimath.system.plant import DCMotor
+from wpimath import DifferentialDriveKinematics, DifferentialDriveWheelSpeeds
+from wpimath import DCMotor
 from wpimath.units import inchesToMeters
-
-from pyfrc.physics.core import PhysicsInterface
 
 from phoenix6 import unmanaged, sim
 
@@ -16,7 +14,6 @@ import typing
 
 if typing.TYPE_CHECKING:
     from robot import MyRobot
-
 
 class PhysicsEngine:
 

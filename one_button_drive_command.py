@@ -1,12 +1,11 @@
 import wpilib
-import wpilib.drive
 from commands2 import Command
 from drivetrain_subsystem import DriveTrain
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class DriveShortDistance(Command):
     def __init__(self, drivetrain: DriveTrain):
         self.drivetrain = drivetrain
-        self.addRequirements(self.drivetrain)
+        self.add_requirements(self.drivetrain)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def initialize(self):

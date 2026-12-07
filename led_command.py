@@ -1,14 +1,12 @@
 import wpilib
-import wpilib.drive
 from commands2 import Command
 from led_subsystem import LEDSubsystem
-
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class LEDCommand(Command):
     def __init__(self, led: LEDSubsystem):
         self.led = led
-        self.addRequirements(self.led)
+        self.add_requirements(self.led)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def initialize(self):

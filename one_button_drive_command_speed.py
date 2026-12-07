@@ -1,5 +1,4 @@
 import wpilib
-import wpilib.drive
 from commands2 import Command
 from drivetrain_subsystem import DriveTrain
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -8,7 +7,7 @@ class DriveShortDistanceSpeed(Command):
         self.drivetrain = drivetrain
         self.speed = speed 
         self.time = time
-        self.addRequirements(self.drivetrain)
+        self.add_requirements(self.drivetrain)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def initialize(self):
@@ -18,7 +17,6 @@ class DriveShortDistanceSpeed(Command):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     def execute(self):
         self.drivetrain.drive_teleop(0.0, self.speed)
-        print ("Speed")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
     def isFinished(self) -> bool:

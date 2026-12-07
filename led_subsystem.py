@@ -7,8 +7,8 @@ class LEDSubsystem(Subsystem):
 
        self.kLEDBuffer = 26      # Number of LEDs
 
-       # Instantiate the LED Object on RoboRIO PWM Pin 9
-       self.LED = wpilib.AddressableLED(9)
+       # Instantiate the LED Object on RoboRIO PWM Pin 5
+       self.LED = wpilib.AddressableLED(5)   # New maximum is 5
 
        # Create an array of data to hold the color of each LED
        self.ledData = [wpilib.AddressableLED.LEDData() for _ in range(self.kLEDBuffer)]
@@ -17,11 +17,11 @@ class LEDSubsystem(Subsystem):
        self.rainbowFirstPixelHue = 0
 
        # Set the number of LEDs in the LED Array
-       self.LED.setLength(self.kLEDBuffer)
+       self.LED.set_length(self.kLEDBuffer)
 
        # Push the array of LED color information into the physical LED strip
-       self.LED.setData(self.ledData)
-       self.LED.start()
+       self.LED.set_data(self.ledData)
+
        print (">>>> Robot Initialization complete in __init__ in LEDSubsystem.py")
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -32,8 +32,8 @@ class LEDSubsystem(Subsystem):
            hue = int(90 + (xInput * 90))          #  Resulting range is 0 to 180
            brigthness = int(128 + (yInput * 128)) #  Resulting range is 0 to 255
            # Set the value
-           self.ledData[i].setHSV(hue, 255, brigthness)
-           self.LED.setData(self.ledData)
+           self.ledData[i].set_hsv(hue, 255, brigthness)
+           self.LED.set_data(self.ledData)
            print("Joystick: X-Axis: %:", int(100*xInput), " Y-Axis %: ",
            int(100*yInput),  "   Hue: ", hue, "     Brightness: ", brigthness )
 
@@ -47,19 +47,19 @@ class LEDSubsystem(Subsystem):
            # shape is a circle so only one value needs to precess
            hue = (self.rainbowFirstPixelHue + (i * 180 / self.kLEDBuffer)) % 180
            # Set the value
-           self.ledData[i].setHSV(int(hue), 255, 128)
+           self.ledData[i].set_hsv(int(hue), 255, 128)
        # Increase by to make the rainbow "move"
        self.rainbowFirstPixelHue += 3
        # Check bounds
        self.rainbowFirstPixelHue %= 180
-       self.LED.setData(self.ledData)
+       self.LED.set_data(self.ledData)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
    def red(self):
        for i in range(self.kLEDBuffer):
            hue = 0  # red
-           self.ledData[i].setHSV(int(hue), 255, 128)
-       self.LED.setData(self.ledData)
+           self.ledData[i].set_hsv(int(hue), 255, 128)
+       self.LED.set_data(self.ledData)
      
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
