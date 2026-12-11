@@ -8,6 +8,7 @@ class DriveTrain(Subsystem):
 
     def __init__(self) -> None:
         super().__init__()         # Call the parent's (Super) initialization function
+        
 
         canbus = phoenix6.CANBus("rio")  ### 2027 Change
         self.left_leader_motor = phoenix6.hardware.TalonFX(1, canbus).set_throttle
@@ -19,6 +20,8 @@ class DriveTrain(Subsystem):
 
         self.drive = wpilib.DifferentialDrive(self.left_leader_motor, self.right_leader_motor)
 
+
+        self.drive.set_safety_enabled(False)
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
