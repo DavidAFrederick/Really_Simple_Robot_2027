@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+##FILENAME:  robot_ORIGINAL.py
 
 import wpilib
 
@@ -11,30 +12,23 @@ from drivetrain_subsystem import DriveTrain
 from teleop_drive_command import TeleopDrive
 from one_button_drive_command import DriveShortDistance
 
-### Adding to display field on simulation
-import telemetry
-import wpilib
+from wpilib import DriverStationDisplay   
+
+import wpilib.simulation
 from wpimath import Pose2d, Rotation2d
+from wpimath import DifferentialDriveOdometry
+from wpimath import DCMotor
+from wpimath.units import inches_to_meters
+import telemetry  # Replaces SmartDashboard in WPILib 2027
 
-from wpilib import DriverStationDisplay
 
-
-
-##  simulation 
 import math
-import wpilib
 from wpilib.simulation import (
     BatterySim,
     DifferentialDrivetrainSim,
     FlywheelSim,
     RoboRioSim,
 )
-# from wpimath.system.plant import DCMotor, LinearSystemId
-# from wpimath import DCMotor, Models
-# from wpimath.units import inches_to_meters, lbs_to_kilograms
-
-# from phoenix6 import sim
-##
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -42,9 +36,11 @@ class myrobot(TimedCommandRobot):
     """Main robot class"""
 
     def __init__(self):          # This is the new "robotInit"
-        super().__init__()       # Need to call parent
-
         """Robot-wide initialization code should go here"""
+
+        ### Suppress watchdog warning in simulation
+        period = 0.1 if wpilib.RobotBase.is_simulation() else 0.02
+        super().__init__(period)
 
         # Create a joystick object
         self.leftstick = wpilib.Joystick(0)
@@ -60,27 +56,10 @@ class myrobot(TimedCommandRobot):
         self.button_1 = JoystickButton(self.leftstick, 1)
         self.button_1.on_true(DriveShortDistance(self.drivetrainSubSys))
 
-        ### Adding to display field on simulation
-
-        # 1. Create the Field2d object
-        self.field = wpilib.Field2d()
-        
-        # Optional: grab a dedicated telemetry table
-        self.telemetry_table = telemetry.get_table("/Telemetry")
-
-
         # Ensure the display is in default Line mode
         DriverStationDisplay.set_mode(DriverStationDisplay.Mode.LINE)
 
-        ## DF: Added to display the field in the simulation - Not working yet
     def robot_periodic(self) -> None:
-        # 2. Update the robot's pose (replace with your drivetrain odometry pose)
-        current_pose = Pose2d(2.0, 3.0, Rotation2d.from_degrees(45))
-        self.field.set_robot_pose(current_pose)
-
-        # 3. Log the Field2d object via the 2027 telemetry API
-        self.telemetry_table.log("/Telemetry/Field", self.field)
-
 
 
         ## >>> How to use the Display feature of the 2027 Drivers Station  (and similation)
@@ -117,12 +96,25 @@ class myrobot(TimedCommandRobot):
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-    # def simulation_init(self):
-    #     print (f"simulation_init() -----------------------------------")
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 
+    # def simulation_init(self):
+    #     # 1. Create the Field2d object
+    #     self.field = wpilib.Field2d()
+
+    #     # Publish Field2d to the 2027 Telemetry system
+    #     telemetry.log("Field", self.field)
 
     # def simulation_periodic(self):
-    #     pass
+    #     # 2. Update the robot's pose (replace with your drivetrain odometry pose)
+    #     current_pose = Pose2d(2.0, 3.0, Rotation2d.from_degrees(45))
+    #     self.field.set_robot_pose(current_pose)
+    #     print (current_pose)
+
+    #     # 3. Log the Field2d object via the 2027 telemetry API
+    #     telemetry.log("Field", self.field)   #### Display the robot on the field
+
+        # self.drivetrainSubSys.simulation_periodic()    ### ????
 
 
     # # def __init__(self, physics_controller, robot: "myrobot"):
@@ -243,7 +235,35 @@ class myrobot(TimedCommandRobot):
 
 
 
-    # @override
-    def simulation_periodic(self) -> None:
-        self.drivetrainSubSys.simulation_periodic()
+    # # @override
+    # def simulation_periodic(self) -> None:
+    #     self.drivetrainSubSys.simulation_periodic()
+
+       # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+        # if wpilib.RobotBase.is_simulation():
+        #     # Update your drivetrain physics model (e.g., DifferentialDrivetrainSim or Swerve modules)
+        #     # Suppose your kinematics/physics calculates angular velocity `omega_rad_per_sec` over dt = 0.02s:
+        #     dt = 0.02
+        #     omega_rad_per_sec = self.get_simulated_angular_velocity() 
+            
+        #     self.sim_yaw_radians += omega_rad_per_sec * dt
+            
+        #     # Push the updated angle (in radians) to the simulated IMU
+        #     self.gyro_sim.set_yaw_radians(self.sim_yaw_radians)
+        #     # Depending on your mount orientation, you can also set the specific axis:
+        #     # self.gyro_sim.set_angle_z(self.sim_yaw_radians)
+
+
+        # ###  NOT SURE IF THIS SHOULD BE HERE OR JUST IN SIMULATION
+        # #### Update odometry from sensor readings
+        # pose = self.odometry.update(
+        #     # self.gyro.get_rotation_2d(),
+        #     Rotation2d(0.000000),
+        #     self.left_encoder.get_distance(),
+        #     self.right_encoder.get_distance(),
+        # )
+        # # Send the updated pose to the Field2d widget
+        # self.field.set_robot_pose(pose)
+        # telemetry.log("Field", self.field)   #### Display the robot on the field
 
