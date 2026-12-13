@@ -35,13 +35,17 @@ class DriveTrain(Subsystem):
         right_config = configs.TalonFXConfiguration()
         left_config  = configs.TalonFXConfiguration()
 
-        right_config.motor_output.inverted = signals.InvertedValue.COUNTER_CLOCKWISE_POSITIVE
-        left_config.motor_output.inverted  = signals.InvertedValue.CLOCKWISE_POSITIVE
+        right_config.motor_output.inverted = signals.InvertedValue.CLOCKWISE_POSITIVE
+        # right_config.motor_output.inverted = signals.InvertedValue.CLOCKWISE_POSITIVE
+        # left_config.motor_output.inverted  = signals.InvertedValue.CLOCKWISE_POSITIVE
+        left_config.motor_output.inverted  = signals.InvertedValue.COUNTER_CLOCKWISE_POSITIVE
 
         right_config.feedback.feedback_sensor_source = signals.FeedbackSensorSourceValue.ROTOR_SENSOR
         left_config.feedback.feedback_sensor_source  = signals.FeedbackSensorSourceValue.ROTOR_SENSOR
-        right_config.feedback.sensor_to_mechanism_ratio = 10.0
-        left_config.feedback.sensor_to_mechanism_ratio  = 10.0
+        # right_config.feedback.sensor_to_mechanism_ratio = 10.0
+        # left_config.feedback.sensor_to_mechanism_ratio  = 10.0
+        right_config.feedback.sensor_to_mechanism_ratio = 100.0
+        left_config.feedback.sensor_to_mechanism_ratio  = 100.0
 
         self.right_motor.configurator.apply(right_config)
         self.left_motor.configurator.apply(left_config)
@@ -70,7 +74,6 @@ class DriveTrain(Subsystem):
         # 3. Odometry & Field2d Visualization
 
         self.odometry = DifferentialDriveOdometry(
-            # self.gyro.get_rotation_2d(),
             self.gyro.get_rotation2d(),
             self.left_motor.get_position().value,
             self.right_motor.get_position().value,
@@ -131,11 +134,12 @@ class DriveTrain(Subsystem):
         self.left_sim.orientation = phoenix_sim.ChassisReference.COUNTER_CLOCKWISE_POSITIVE
 
         self.right_sim = self.right_motor.sim_state
-        self.right_sim.orientation = phoenix_sim.ChassisReference.CLOCKWISE_POSITIVE
+        # self.right_sim.orientation = phoenix_sim.ChassisReference.CLOCKWISE_POSITIVE
+        self.right_sim.orientation = phoenix_sim.ChassisReference.COUNTER_CLOCKWISE_POSITIVE
 
         # 4. Initialize WPILib DifferentialDrivetrainSim with Falcon 500 motor constants
         self.drivetrain_sim = sim.DifferentialDrivetrainSim(
-            DCMotor.falcon500(2),   # 2 Falcon 500 motors per side
+            DCMotor.falcon500(1),   # 1 Falcon 500 motors per side
             10,                      # Gear reduction
             7.5,                    # Moment of inertia (kg * m^2)
             60.0,                   # Robot mass (kg)
@@ -166,7 +170,8 @@ class DriveTrain(Subsystem):
         # 4. Convert linear wheel distance (meters) and speed (m/s) into motor rotor rotations
         # Phoenix 6 uses rotations and rotations per second (RPS) for TalonFXSimState
         wheel_circumference = 2.0 * math.pi *  inches_to_meters(3.0)  # Wheel radius (inches converted to meters)
-        self.gearing = 10.71
+        # self.gearing = 10.71
+        self.gearing = 1000
 
         left_rotor_rotations = (self.drivetrain_sim.get_left_position() / wheel_circumference) * self.gearing  ###
         left_rotor_rps = (self.drivetrain_sim.get_left_velocity() / wheel_circumference) * self.gearing
