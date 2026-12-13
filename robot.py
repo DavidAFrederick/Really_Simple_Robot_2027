@@ -63,7 +63,7 @@ class myrobot(TimedCommandRobot):
         if self._auto_command is not None:
            self._auto_command.schedule()
         
-        CommandScheduler.getInstance().removeDefaultCommand(self.drivetrainSubSys)
+        CommandScheduler.get_instance().remove_default_command(self.drivetrainSubSys)
 
     def autonomous_periodic(self):
         pass
