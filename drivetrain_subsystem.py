@@ -1,30 +1,19 @@
 #######
-##  Problem to solve:  Simulated robot heading not changing 
-#   Add Brushless motors
-
+#   Add Phoenix 5 motor
 #################
 
+import math
 import wpilib
-from commands2 import Subsystem, Command
+import wpilib.simulation
+import wpilib.simulation as sim
+from wpimath import Pose2d, Rotation2d, DifferentialDriveOdometry, DCMotor
+from wpimath.units import inches_to_meters
+import telemetry  
+from commands2 import Subsystem
 import phoenix6
 from phoenix6.controls import DutyCycleOut
 from phoenix6 import configs, signals
-from phoenix6 import hardware, sim as phoenix_sim
-
-import wpilib.simulation as sim
-import math
-
-from wpimath import Pose2d, Rotation2d
-from wpimath import DifferentialDriveOdometry
-from wpimath import DCMotor
-
-from wpimath.units import inches_to_meters, lbs_to_kilograms
-
-import telemetry  # Replaces SmartDashboard in WPILib 2027
-
-import wpilib.simulation
-from wpilib.simulation import OnboardIMUSim
-
+from phoenix6 import sim as phoenix_sim
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class DriveTrain(Subsystem):
@@ -71,13 +60,10 @@ class DriveTrain(Subsystem):
         # Instantiate the real drivetrain (Digital clone)
         self.drive = wpilib.DifferentialDrive(self.left_motor.set_throttle, self.right_motor.set_throttle)
 
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  
         ### Real Gyro
         # 1. Initialize the 2027 SystemCore OnboardIMU
         self.gyro = wpilib.OnboardIMU(wpilib.OnboardIMU.MountOrientation.FLAT)
-
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  
         #### Creating the position and rotation on the field
@@ -105,7 +91,6 @@ class DriveTrain(Subsystem):
 
 # = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
     """ 
-
     Summary of Main Steps For Robot Simulator:
 
     Simulation Initialization
