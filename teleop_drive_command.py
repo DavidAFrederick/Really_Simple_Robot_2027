@@ -17,8 +17,9 @@ class TeleopDrive(Command):
         print ("TeleOpDrive Command Initialized  (Runs one time when command called) ==================")
 
     def execute(self):
-        speed_reduction = 0.5
-        self.drivetrain.drive_teleop( (-self.controller.get_raw_axis(0) * speed_reduction), (-self.controller.get_raw_axis(1) * speed_reduction))
+        speed_reduction = 1.0
+        # self.drivetrain.drive_teleop( (-self.controller.get_raw_axis(0) * speed_reduction), (-self.controller.get_raw_axis(1) * speed_reduction))
+        self.drivetrain.drive_teleop( (self.controller.get_raw_axis(0) * speed_reduction), (-self.controller.get_raw_axis(1) * speed_reduction))
         # print (f"Forward:{-self.controller.get_raw_axis(0)}  Turn:{-self.controller.get_raw_axis(1)}")
 
 

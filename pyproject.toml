@@ -17,8 +17,15 @@ components = [
     # "romi",
     "sim",
     # "xrp",
+    "phoenix5",
 ]
 
 # Other pip packages to install, such as vendor packages (each element
 # is equivalent to a line in requirements.txt)
-requires = [ "phoenix6==26.70.0-alpha-2"]
+requires = [ "phoenix6==26.70.0-alpha-2",
+             "robotpy-rev==2027.0.0a9",
+             ]
+
+
+
+

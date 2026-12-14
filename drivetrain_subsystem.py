@@ -35,8 +35,8 @@ class DriveTrain(Subsystem):
         right_config = configs.TalonFXConfiguration()
         left_config  = configs.TalonFXConfiguration()
 
+        # right_config.motor_output.inverted = signals.InvertedValue.COUNTER_CLOCKWISE_POSITIVE
         right_config.motor_output.inverted = signals.InvertedValue.CLOCKWISE_POSITIVE
-        # right_config.motor_output.inverted = signals.InvertedValue.CLOCKWISE_POSITIVE
         # left_config.motor_output.inverted  = signals.InvertedValue.CLOCKWISE_POSITIVE
         left_config.motor_output.inverted  = signals.InvertedValue.COUNTER_CLOCKWISE_POSITIVE
 
@@ -134,7 +134,7 @@ class DriveTrain(Subsystem):
         self.left_sim.orientation = phoenix_sim.ChassisReference.COUNTER_CLOCKWISE_POSITIVE
 
         self.right_sim = self.right_motor.sim_state
-        # self.right_sim.orientation = phoenix_sim.ChassisReference.CLOCKWISE_POSITIVE
+        # self.right_sim.orientation = phoenix_sim.ChassisReference.CLOCKWISE_POSITIVE  # (CLOCKWISE_POSITIVE = Default)
         self.right_sim.orientation = phoenix_sim.ChassisReference.COUNTER_CLOCKWISE_POSITIVE
 
         # 4. Initialize WPILib DifferentialDrivetrainSim with Falcon 500 motor constants

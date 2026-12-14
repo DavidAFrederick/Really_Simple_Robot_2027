@@ -12,6 +12,8 @@ from led_command import LEDCommand
 from drivetrain_subsystem import DriveTrain
 from teleop_drive_command import TeleopDrive
 from one_button_drive_command import DriveShortDistance
+from arm_subsystem import Arm
+from arm_command import ArmCommand
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -41,6 +43,9 @@ class myrobot(TimedCommandRobot):
 
         # Ensure the display is in default Line mode
         DriverStationDisplay.set_mode(DriverStationDisplay.Mode.LINE)
+
+        self.arm = Arm()
+        self.arm.set_default_command(ArmCommand(self.arm, self.leftstick))
 
     def robot_periodic(self) -> None:
 
