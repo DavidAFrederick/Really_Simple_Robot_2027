@@ -70,7 +70,7 @@ class Arm(Subsystem):
         # Initialize the REV Through Bore Encoder on Digital Input (DIO) channel 0
         
         # Make sure the physical switch on the encoder is set to 'A'
-        self.arm_encoder = wpilib.DutyCycleEncoder(0,1,0.838)  ## Parmeters, Channel, rotations, position offset) # Zero position = 0.6 degrees
+        self.arm_encoder = wpilib.DutyCycleEncoder(0,1,0.838)  ## Parmeters: Channel, rotations, position offset) 
         self.arm_encoder_sim = wpilib.simulation.DutyCycleEncoderSim(self.arm_encoder)
 
 
@@ -78,31 +78,20 @@ class Arm(Subsystem):
         # Initialize the MAXSpline Encoder with its CAN device ID (e.g., ID 12)
         # Pass wpilib.CANPort.CAN_S1 first, followed by the device ID (12)
         self.spline_encoder = rev.SplineEncoder(wpilib.CANPort.CAN_S1, 12)
-        
-        # Optional: Configure conversion factor (e.g., 360.0 for degrees, or 2 * math.pi for radians)
-        
+                
         config = rev.DetachedEncoderConfig()
-        # config.angleConversionFactor(360.0)  # Converts rotations to degrees [0, 360) >>> NO LONGER SUPPORTED
         config.inverted(True)
 
-        # Apply configuration (automatically persists across power cycles)
-        # self.spline_encoder.configure( config, rev.ResetMode.kResetSafeParameters)    ##????????
-
-        # self.spline_encoder.configure(
-        #     config,
-        #     rev.ResetMode.RESET_SAFE_PARAMETERS,
-        #     rev.PersistMode.PERSIST_PARAMETERS,  # or NO_PERSIST_PARAMETERS
-        # )
+        self.spline_encoder.configure(config, rev.ResetMode.RESET_SAFE_PARAMETERS)
 
         # - - Initialize the Beam Break Digital I/O - - - - - - - - - - - - - - - - - 
 
         self.lowerlimit = wpilib.DigitalInput(1)
         self.upperlimit = wpilib.DigitalInput(2)
 
-
+        # Call the code to initialize the simulation initialization code
         if wpilib.RobotBase.is_simulation():   ###  WPI Library does not support pure "simulation_init()"  This is a work around
             self.simulation_init()
-
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -172,11 +161,11 @@ class Arm(Subsystem):
 
         # Physics model for a single-jointed arm
         self.arm_sim = wpilib.simulation.SingleJointedArmSim(
-            DCMotor.falcon500(1),           # Motor type & count
+            DCMotor.vex775_pro(1),         # Motor type & count
             100.0,                        # Gear reduction (e.g., 100:1)
             wpilib.simulation.SingleJointedArmSim.estimate_moi(0.5, 4.0), # Length (m), Mass (kg)
             0.5,                          # Arm length (meters)
-            math.radians(-45),            # Min angle
+            math.radians(-45),            # Min angle (convert degrees to radians)
             math.radians(45),             # Max angle
             True,                         # Simulate gravity
             math.radians(0)               # Starting angle

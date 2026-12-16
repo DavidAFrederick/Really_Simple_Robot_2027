@@ -19,11 +19,8 @@ class ArmCommand(Command):
     def execute(self):
         speed_reduction = 0.3
         arm_speed = self.right_joystick.get_raw_axis(5) * speed_reduction
-        # print (f"Arm Speed {arm_speed:.2f}")
-
         self.arm_subsystem.read_through_shaft_encoder()
         self.arm_subsystem.read_can_shaft_encoder()
-
 
         # Stop the motor from going past the limit BUT ALSO allow the arm to move away from the limit
         # Low / False means limit is reached
@@ -34,7 +31,6 @@ class ArmCommand(Command):
             arm_speed = 0
 
         self.arm_subsystem.set_arm_motor_speed(arm_speed)
-
 
     def isFinished(self) -> bool:
         return False
